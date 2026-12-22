@@ -2,3 +2,5 @@
 .venv/
 __pycache__/
 node_modules/
+plan-prive.md
+.claude/settings.local.json
