@@ -1,0 +1,28 @@
+# Langue du projet : français pour les échanges et les documents produits.
+
+[[rules]]
+id = "francais-agents"
+match = "bmad-agent-*"
+surface = "agent"
+
+[rules.agent]
+persistent_facts = [
+  "Communique toujours avec l'utilisateur en français.",
+  "Rédige tous les documents et artefacts produits (PRD, architecture, tickets, rapports, notes) en français. Le code, les identifiants et les noms de fichiers techniques peuvent rester en anglais.",
+]
+
+[[rules]]
+id = "francais-workflows"
+match = [
+  "bmad-advanced-elicitation", "bmad-brainstorming", "bmad-build", "bmad-build-auto",
+  "bmad-code-review", "bmad-deep-recon", "bmad-facilitate", "bmad-forge-idea", "bmad-ingest",
+  "bmad-party-mode", "bmad-project-context", "bmad-qa-generate-e2e-tests", "bmad-retrospective",
+  "bmad-review", "bmad-walkthrough",
+]
+surface = "workflow"
+
+[rules.workflow]
+persistent_facts = [
+  "Communique toujours avec l'utilisateur en français.",
+  "Rédige tous les documents et artefacts produits (PRD, architecture, tickets, rapports, notes) en français. Le code, les identifiants et les noms de fichiers techniques peuvent rester en anglais.",
+]
