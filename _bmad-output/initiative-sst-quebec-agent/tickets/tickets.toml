@@ -1,0 +1,118 @@
+# Epics de l'initiative SST-Québec Agent, repris tels quels de la carte des epics du PRD.
+# Ordre des tables = ordre de construction (E01 à E13). `id` est permanent.
+
+[[epic]]
+id = 1
+slug = "epic-fondations"
+title = "E01 (phase 0) : Fondations"
+description = "Environnement qui démarre en une commande : la base de données démarre et un script obtient une réponse du LLM."
+covers = ["E01", "CAP-12"]
+okrs = ["OKR-6", "OKR-7"]
+
+[[epic]]
+id = 2
+slug = "epic-llm-composant"
+title = "E02 (phase 1) : Le LLM comme composant"
+description = "Une API qui répond aux questions SST et classe chaque question par intention, y compris la catégorie « urgence » (INV-1)."
+covers = ["E02", "CAP-1", "CAP-2"]
+okrs = ["OKR-4", "OKR-7"]
+after = [{ epic = 1, needs = "les livrables de E01 (Fondations)" }]
+
+[[epic]]
+id = 3
+slug = "epic-rag-base"
+title = "E03 (phase 2) : RAG de base"
+description = "Réponses fondées sur 15 à 30 documents publics indexés ; premier jeu d'évaluation de 20 questions."
+covers = ["E03", "CAP-1", "CAP-8", "CAP-9"]
+okrs = ["OKR-3", "OKR-7"]
+after = [{ epic = 2, needs = "les livrables de E02 (Le LLM comme composant)" }]
+
+[[epic]]
+id = 4
+slug = "epic-rag-avance"
+title = "E04 (phase 3) : RAG avancé"
+description = "Réponses avec citations d'articles (recherche hybride, reranking) et refus quand aucun passage n'est assez pertinent."
+covers = ["E04", "CAP-1", "CAP-2"]
+okrs = ["OKR-1", "OKR-2", "OKR-3", "OKR-4", "OKR-5", "OKR-7"]
+after = [{ epic = 3, needs = "les livrables de E03 (RAG de base)" }]
+
+[[epic]]
+id = 5
+slug = "epic-outils-premier-agent"
+title = "E05 (phase 4) : Outils et premier agent"
+description = "Un agent qui combine la recherche et des outils : article de loi exact, checklist d'inspection, score de risque."
+covers = ["E05", "CAP-3", "CAP-4"]
+okrs = ["OKR-8", "OKR-9", "OKR-7"]
+after = [{ epic = 4, needs = "les livrables de E04 (RAG avancé)" }]
+
+[[epic]]
+id = 6
+slug = "epic-memoire"
+title = "E06 (phase 5) : Mémoire"
+description = "Conversations qui survivent à un redémarrage ; l'agent connaît le profil de l'entreprise."
+covers = ["E06", "CAP-5"]
+okrs = ["OKR-7"]
+after = [{ epic = 5, needs = "les livrables de E05 (Outils et premier agent)" }]
+
+[[epic]]
+id = 7
+slug = "epic-multi-agents"
+title = "E07 (phase 6) : Multi-agents"
+description = "Un superviseur coordonne un chercheur, un rédacteur et un vérificateur."
+covers = ["E07", "CAP-3", "CAP-4", "CAP-6"]
+okrs = ["OKR-1", "OKR-5", "OKR-9", "OKR-7"]
+after = [{ epic = 6, needs = "les livrables de E06 (Mémoire)" }]
+
+[[epic]]
+id = 8
+slug = "epic-serveur-client-mcp"
+title = "E08 (phase 7) : Serveur et client MCP"
+description = "Les outils SST utilisables depuis une autre application d'IA ; l'agent consomme un serveur MCP externe."
+covers = ["E08", "CAP-7"]
+okrs = ["OKR-6", "OKR-7"]
+after = [{ epic = 7, needs = "les livrables de E07 (Multi-agents)" }]
+
+[[epic]]
+id = 9
+slug = "epic-evaluation"
+title = "E09 (phase 8) : Évaluation"
+description = "Un tableau de scores avant/après sur le jeu complet : 50 questions et 10 cas de référence."
+covers = ["E09", "CAP-9"]
+okrs = ["OKR-1", "OKR-2", "OKR-3", "OKR-4", "OKR-5", "OKR-8", "OKR-9", "OKR-7"]
+after = [{ epic = 8, needs = "les livrables de E08 (Serveur et client MCP)" }]
+
+[[epic]]
+id = 10
+slug = "epic-llmops-observabilite"
+title = "E10 (phase 9) : LLMOps et observabilité"
+description = "Traces, coût et latence par requête ; prompts versionnés."
+covers = ["E10", "CAP-5", "CAP-10"]
+okrs = ["OKR-6", "OKR-7"]
+after = [{ epic = 9, needs = "les livrables de E09 (Évaluation)" }]
+
+[[epic]]
+id = 11
+slug = "epic-automatisation-n8n"
+title = "E11 (phase 10) : Automatisation n8n"
+description = "Ingestion automatique des nouveaux documents, résumé hebdomadaire, et formulaire de déclaration d'incident où l'agent propose un niveau de risque et des mesures."
+covers = ["E11", "CAP-3", "CAP-8"]
+okrs = ["OKR-6", "OKR-7"]
+after = [{ epic = 10, needs = "les livrables de E10 (LLMOps et observabilité)" }]
+
+[[epic]]
+id = 12
+slug = "epic-production-azure"
+title = "E12 (phase 11) : Production sur Azure"
+description = "Une URL publique, testée et déployée automatiquement."
+covers = ["E12", "CAP-5", "CAP-9", "CAP-11", "CAP-12"]
+okrs = ["OKR-6", "OKR-7"]
+after = [{ epic = 11, needs = "les livrables de E11 (Automatisation n8n)" }]
+
+[[epic]]
+id = 13
+slug = "epic-devops-mlops"
+title = "E13 (phase 12) : DevOps et MLOps avancés"
+description = "L'environnement complet recréé par l'infrastructure en code, sur Kubernetes, avec monitoring."
+covers = ["E13", "CAP-12"]
+okrs = ["OKR-6", "OKR-7"]
+after = [{ epic = 12, needs = "les livrables de E12 (Production sur Azure)" }]
