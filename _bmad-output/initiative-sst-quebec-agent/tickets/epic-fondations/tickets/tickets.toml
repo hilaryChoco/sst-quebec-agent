@@ -1,0 +1,115 @@
+# Stories de E01 (Fondations). Ordre des tables = ordre de construction. `id` est permanent.
+
+[[entry]]
+id = 1
+type = "spike"
+title = "Tester Python 3.13"
+description = "Toutes les bibliothèques Python de la liste Stack s'installent dans un environnement jetable, et le résultat fixe la version de Python du projet. L'autrice crée la note de décision de E01 avec ce premier choix."
+verify = "La note de décision donne la version retenue (3.13 ou 3.12) et le résultat de l'installation de chaque bibliothèque."
+covers = ["E01-REQ-01", "E01-REQ-02", "E01-REQ-03"]
+okrs = ["OKR-7"]
+context = ["_bmad-output/initiative-sst-quebec-agent/arch-spine-sst-quebec-agent/arch-spine-sst-quebec-agent.md"]
+after = []
+hitl = true
+risk = "low"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Squelette du dépôt"
+description = "Le projet uv, ruff, pytest avec un premier test, pre-commit et l'arborescence du plan sont en place sur la version de Python retenue par la story 1."
+verify = "Sur le dépôt, ruff et pytest réussissent par uv, et un commit déclenche ruff par pre-commit."
+covers = ["E01-REQ-03", "E01-REQ-04", "E01-REQ-05", "E01-REQ-06", "E01-REQ-07", "E01-REQ-08", "E01-REQ-09", "E01-REQ-10"]
+okrs = ["OKR-7"]
+context = ["_bmad-output/initiative-sst-quebec-agent/arch-spine-sst-quebec-agent/arch-spine-sst-quebec-agent.md"]
+after = [1]
+hitl = false
+risk = "low"
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "CI GitHub Actions"
+description = "Chaque push sur la pull request en brouillon de l'epic lance ruff, pytest et import-linter, et une CI en échec bloque la fusion dans main. L'autrice ouvre la pull request et active la règle sur GitHub."
+verify = "Sur la pull request brouillon, la CI passe ; un push avec une erreur ruff fait échouer la CI et bloque la fusion."
+covers = ["E01-REQ-03", "E01-REQ-11", "E01-REQ-12", "E01-REQ-13", "E01-REQ-14", "E01-REQ-15"]
+okrs = ["OKR-6", "OKR-7"]
+invariants = ["INV-8"]
+context = ["_bmad-output/initiative-sst-quebec-agent/arch-spine-sst-quebec-agent/arch-spine-sst-quebec-agent.md"]
+after = [2]
+hitl = true
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "Base locale en une commande"
+description = "docker compose up démarre PostgreSQL 18 avec pgvector, dans la même version que sur Azure."
+verify = "Après docker compose up, une connexion à la base active l'extension vector et affiche sa version."
+covers = ["E01-REQ-03", "E01-REQ-16", "E01-REQ-17", "E01-REQ-18"]
+okrs = ["OKR-7"]
+context = ["_bmad-output/initiative-sst-quebec-agent/arch-spine-sst-quebec-agent/arch-spine-sst-quebec-agent.md"]
+after = [2]
+hitl = false
+risk = "low"
+refine = true
+
+[[entry]]
+id = 5
+type = "story"
+title = "Préparer l'abonnement Azure"
+description = "L'autrice crée son compte Azure et l'alerte de budget avant toute ressource, puis vérifie que l'abonnement peut créer PostgreSQL et Container Apps dans Canada Est."
+verify = "Le portail Azure montre l'alerte de budget sur l'abonnement, et la note de décision consigne le résultat de la vérification de Canada Est."
+covers = ["E01-REQ-03", "E01-REQ-19", "E01-REQ-20", "E01-REQ-21", "E01-REQ-22"]
+okrs = ["OKR-7"]
+context = ["_bmad-output/initiative-sst-quebec-agent/arch-spine-sst-quebec-agent/arch-spine-sst-quebec-agent.md"]
+after = [1]
+hitl = true
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 6
+type = "story"
+title = "Ressource Azure OpenAI et choix du modèle"
+description = "La ressource Azure OpenAI existe dans Canada Est, avec un modèle de conversation en Global Standard choisi selon le quota et text-embedding-3-small en Régional. L'autrice fait les déploiements dans Azure."
+verify = "La liste des déploiements de la ressource montre les deux modèles avec leur type, et la note de décision consigne le modèle choisi et le quota observé."
+covers = ["E01-REQ-03", "E01-REQ-23", "E01-REQ-24", "E01-REQ-25", "E01-REQ-26"]
+okrs = ["OKR-7"]
+context = ["_bmad-output/initiative-sst-quebec-agent/arch-spine-sst-quebec-agent/arch-spine-sst-quebec-agent.md"]
+after = [5]
+hitl = true
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 7
+type = "story"
+title = "Premier appel au LLM"
+description = "La configuration lit le .env, et un script lancé à la main obtient une réponse du modèle et un vecteur de 1536 dimensions. Les tests automatiques utilisent un faux modèle et n'ont besoin d'aucune clé."
+verify = "Le script affiche une réponse et la taille 1536 ; sans .env, la CI passe quand même."
+covers = ["E01-REQ-03", "E01-REQ-27", "E01-REQ-28", "E01-REQ-29", "E01-REQ-30", "E01-REQ-31", "E01-REQ-32", "E01-REQ-33", "E01-REQ-34"]
+okrs = ["OKR-7"]
+invariants = ["INV-8"]
+context = ["_bmad-output/initiative-sst-quebec-agent/arch-spine-sst-quebec-agent/arch-spine-sst-quebec-agent.md"]
+after = [3, 6]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 8
+type = "story"
+title = "AGENTS.md et relecture de la note de décision"
+description = "AGENTS.md décrit les outils, les commandes et les règles du projet, et la relecture confirme que la note de décision explique chaque choix de E01. Un clone neuf démarre en suivant le README."
+verify = "Sur un clone neuf, en suivant seulement le README, la base démarre et le script d'essai répond."
+covers = ["E01-REQ-35", "E01-REQ-36", "E01-REQ-37"]
+okrs = ["OKR-7"]
+context = ["_bmad-output/initiative-sst-quebec-agent/arch-spine-sst-quebec-agent/arch-spine-sst-quebec-agent.md"]
+after = [3, 4, 7]
+hitl = false
+risk = "low"
+refine = true
