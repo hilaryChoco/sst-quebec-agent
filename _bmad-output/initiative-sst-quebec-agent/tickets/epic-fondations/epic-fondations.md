@@ -12,6 +12,7 @@ sources:
 companions:
   - _bmad-output/initiative-sst-quebec-agent/arch-spine-sst-quebec-agent/arch-spine-sst-quebec-agent.md
 after: []
+status: in-progress
 refined: true
 risk: medium
 ---

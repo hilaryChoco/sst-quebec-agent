@@ -372,7 +372,7 @@ Versions vérifiées le **2026-12-28** sur le registre ou la documentation offic
 | langgraph-checkpoint-postgres | 3.3.0 | Checkpointer et Store (5) | |
 | PostgreSQL | 18 (18.7 sur Azure) | Base unique (AD-6) | 19 est en préversion sur Azure. |
 | pgvector (extension) | 0.8.7 | Vecteurs | Version offerte par Azure pour PostgreSQL 18. La version amont est 1.0.0 : l'image Docker locale doit utiliser 0.8.7 pour que le local corresponde à la production. |
-| pgvector (Python) | 0.5.1 | Types pgvector pour psycopg | |
+| pgvector (Python) | 0.3.6 | Types pgvector pour psycopg | langchain-postgres 0.0.19 exige une version < 0.4 (AD-11). |
 | psycopg | 3.3.11 | Pilote PostgreSQL | |
 | Alembic | 1.20.1 | Migrations de `rag` et `app` (AD-6) | Hors plan, ajouté par AD-6. |
 | sentence-transformers | 6.3.0 | Reranker cross-encoder (3) | Le modèle de reranking est choisi dans E04. |
