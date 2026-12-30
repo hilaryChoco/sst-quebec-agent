@@ -128,5 +128,5 @@ Liste qui fait foi : [PRD, section Scope and non-goals](prd-sst-quebec-agent/prd
 - Open question: OQ-2 — Seuils Passable, Bon et Excellent d'OKR-5 ; l'autrice, avec la première mesure ; pendant E09.
 - Open question: OQ-3 — Méthode d'authentification (JWT maison ou service externe) ; architecture de E12 ; avant la livraison du compte.
 - Open question: OQ-4 — Relecture des 10 cas de référence par une personne du métier ; l'autrice ; avant E09.
-- Open question: OQ-5 — Région Azure des conversations et des données ; architecture ; avant E01.
-- Open question: OQ-6 — Hébergement de Langfuse (auto-hébergé ou infonuagique) ; architecture ; avant E10.
+- Decision: 2026-12-30 — OQ-5 fermée : les données sont stockées dans Canada Est, avec Canada Central en plan B. Voir l'[architecture, AD-1](arch-spine-sst-quebec-agent/arch-spine-sst-quebec-agent.md#invariants-and-decisions). Le modèle peut traiter les questions hors du Canada (AD-2).
+- Decision: 2026-12-30 — OQ-6 fermée : Langfuse est auto-hébergé, sur une machine virtuelle partagée avec n8n dans Canada Est. Voir l'[architecture, AD-7](arch-spine-sst-quebec-agent/arch-spine-sst-quebec-agent.md#invariants-and-decisions).

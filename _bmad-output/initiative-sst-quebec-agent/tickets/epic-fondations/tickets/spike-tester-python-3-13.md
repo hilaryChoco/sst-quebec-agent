@@ -7,7 +7,7 @@ covers: [E01-REQ-01, E01-REQ-02, E01-REQ-03]
 okrs: [OKR-7]
 context: [_bmad-output/initiative-sst-quebec-agent/arch-spine-sst-quebec-agent/arch-spine-sst-quebec-agent.md]
 after: []
-refined: false
+refined: true
 hitl: true
 risk: low
 ---
