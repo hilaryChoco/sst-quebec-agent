@@ -3,7 +3,7 @@
 ## AD-10 — Python 3.13
 
 - **Décision :** le projet utilise Python 3.13.
-- **Pourquoi :** toutes les bibliothèques prévues s'installent ensemble et s'importent sans erreur sous Windows (Python 3.13.18, 153 paquets, 18 modules testés, 2026-12-30).
+- **Pourquoi :** les 21 bibliothèques prévues s'installent ensemble sous Windows (Python 3.13.18, 153 paquets, 2026-12-30), et les 18 modules testés s'importent sans erreur.
 - **Options écartées :** 3.12, gardée en repli et devenue inutile ; 3.14 et 3.15, non testées, avec un risque plus grand pour PyTorch et RAGAS.
 - **Repli sur 3.12 :** aucun échec dû à Python 3.13. pgvector 0.5.1 est refusé par langchain-postgres 0.0.19, sous 3.12 comme sous 3.13 (AD-11) ; le repli est donc inutile.
 
@@ -39,3 +39,28 @@
 - **Pourquoi :** langchain-postgres 0.0.19 exige une version plus petite que 0.4. Avec 0.5.1, l'installation échoue.
 - **À revoir dans E03 :** si langchain-postgres n'est pas utilisé, cette limite disparaît.
 - **À ne pas confondre :** l'extension pgvector de PostgreSQL, elle, reste en 0.8.7.
+
+## AD-12 — Ruff vérifie seulement le code du projet
+
+- **Décision :** ruff ignore les dossiers `_bmad/` et `.claude/`.
+- **Pourquoi :** ils contiennent les scripts de BMAD, qui ne sont pas écrits ni maintenus ici. Ils produisaient 471 erreurs.
+- **Option écartée :** corriger ces fichiers. La prochaine mise à jour de BMAD effacerait les corrections.
+
+## AD-13 — Les dossiers sont créés à leur phase
+
+- **Décision :** la phase 0 crée seulement `app/`, `tests/` et les fichiers de la racine.
+- **Pourquoi :** Git n'enregistre pas les dossiers vides. Il faudrait des fichiers factices.
+- **Option écartée :** créer toute l'arborescence du plan dès maintenant.
+
+## AD-14 — pre-commit utilise le ruff du projet
+
+- **Décision :** pre-commit 4.7.0 lance ruff par `uv run`, avec des hooks locaux.
+- **Pourquoi :** la version de ruff est fixée à un seul endroit, `uv.lock`. Le contrôle local et GitHub Actions donnent donc le même résultat.
+- **Option écartée :** les hooks téléchargés depuis GitHub, qui ont leur propre version de ruff.
+- **Limite :** chaque personne qui clone le dépôt doit lancer `uv run pre-commit install`.
+
+## AD-15 — Règles de ruff
+
+- **Décision :** les familles de règles E, F, I, UP et B sont actives, avec des lignes de 100 caractères au maximum.
+- **Pourquoi :** elles couvrent le style, les vraies erreurs, l'ordre des imports, la syntaxe dépassée et les pièges courants, sans produire trop d'alertes. Une limite de 100 caractères laisse la place aux noms explicites.
+- **Options écartées :** toutes les règles de ruff, trop nombreuses pour un projet qui commence ; la limite par défaut de 88 caractères, qui coupe trop de lignes.

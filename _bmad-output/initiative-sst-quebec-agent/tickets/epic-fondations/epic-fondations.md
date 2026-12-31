@@ -63,9 +63,9 @@ Sources : architecture (AD-n, Stack, Consistency conventions, Arborescence) et d
 - **E01-REQ-03 (OKR-7) — Note de décision :** Chaque story de E01 qui prend un choix technique doit l'ajouter à la note de décision de E01, avec un identifiant AD-n.
 - **E01-REQ-04 — Projet uv :** Le dépôt doit contenir un projet uv qui fixe la version de Python retenue par le test de E01-REQ-01.
 - **E01-REQ-05 — Verrou des dépendances :** Le dépôt doit versionner le fichier `uv.lock` du projet. (Stack)
-- **E01-REQ-06 — Lint local :** QUAND l'autrice lance ruff par uv, ruff doit réussir sur tout le dépôt.
+- **E01-REQ-06 — Lint local :** QUAND l'autrice lance ruff par uv, ruff doit réussir sur tout le dépôt, sauf `_bmad/` et `.claude/`.
 - **E01-REQ-07 — Premier test :** QUAND l'autrice lance pytest par uv, pytest doit exécuter au moins un test qui réussit.
-- **E01-REQ-08 — pre-commit :** QUAND l'autrice fait un commit, pre-commit doit lancer ruff sur les fichiers modifiés.
+- **E01-REQ-08 — pre-commit :** QUAND l'autrice fait un commit, pre-commit doit lancer ruff par uv sur les fichiers modifiés.
 - **E01-REQ-09 — Arborescence :** Le dépôt doit suivre l'arborescence du plan, avec les écarts listés par l'architecture. (Arborescence)
 - **E01-REQ-10 — Secrets :** Le dépôt ne doit versionner aucun fichier `.env` ni aucun secret. (Configuration)
 - **E01-REQ-11 — CI à chaque push :** QUAND un push arrive sur une pull request, GitHub Actions doit exécuter ruff, pytest et import-linter. (AD-5)
@@ -148,4 +148,6 @@ Sources : architecture (AD-n, Stack, Consistency conventions, Arborescence) et d
 - Decision: 2026-12-28 — Les tests automatiques utilisent un faux modèle, sans clé. Le vrai appel est un script lancé à la main.
 - Decision: 2026-12-28 — Un epic = une branche = une pull request (décision de l'initiative) : les 8 stories partagent la branche `feat/phase-0-fondations`.
 - Decision: 2026-12-28 — Les stories 1 à 7 complètent toutes la note de décision. L'autrice les fait une à la fois, dans l'ordre : aucun `after` n'est ajouté pour ce fichier partagé.
+- Decision: 2026-12-30 — Ruff et pre-commit excluent `_bmad/` et `.claude/` : ce sont des outils BMAD, pas le code du projet. E01-REQ-06 est précisée ; la CI (story 3) garde la même exclusion.
+- Decision: 2026-12-30 — pre-commit lance ruff par uv, avec des crochets locaux : la version de ruff vient de `uv.lock`, à un seul endroit. E01-REQ-08 est précisée.
 - Open question: Un abonnement d'essai gratuit permet-il les budgets, et son quota Azure OpenAI (niveau 0) suffit-il ? L'autrice ; pendant la story 5.

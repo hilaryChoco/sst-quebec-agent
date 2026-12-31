@@ -1,4 +1,4 @@
-# Langue du projet : français pour les échanges et les documents produits.
+# Langue du projet : français pour les échanges et le contenu des documents, anglais pour tous les nouveaux noms.
 
 [[rules]]
 id = "francais-agents"
@@ -8,7 +8,8 @@ surface = "agent"
 [rules.agent]
 persistent_facts = [
   "Communique toujours avec l'utilisateur en français.",
-  "Rédige tous les documents et artefacts produits (PRD, architecture, tickets, rapports, notes) en français. Le code, les identifiants et les noms de fichiers techniques peuvent rester en anglais.",
+  "Rédige tous les documents et artefacts produits (PRD, architecture, tickets, rapports, notes) en français.",
+  "Donne un nom en anglais à tout ce que tu crées : fichiers, dossiers, fonctions, variables, tests, tables, branches et stories (titre et nom de fichier). Le contenu des documents reste en français. Ne renomme rien de ce qui existe déjà.",
 ]
 
 [[rules]]
@@ -24,5 +25,6 @@ surface = "workflow"
 [rules.workflow]
 persistent_facts = [
   "Communique toujours avec l'utilisateur en français.",
-  "Rédige tous les documents et artefacts produits (PRD, architecture, tickets, rapports, notes) en français. Le code, les identifiants et les noms de fichiers techniques peuvent rester en anglais.",
+  "Rédige tous les documents et artefacts produits (PRD, architecture, tickets, rapports, notes) en français.",
+  "Donne un nom en anglais à tout ce que tu crées : fichiers, dossiers, fonctions, variables, tests, tables, branches et stories (titre et nom de fichier). Le contenu des documents reste en français. Ne renomme rien de ce qui existe déjà.",
 ]
